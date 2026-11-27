@@ -110,6 +110,7 @@ el('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const seq=+
  const next=project(await decode(await f.arrayBuffer()),f.name);
  if(seq!==loadNumber)return;save=next;el('prompt').hidden=true;el('results').hidden=false;historyStack=[];el('scope').value='missing';el('query').value='';el('day').value='';
  el('alert').textContent=next.version!==db.versionId?'存档工程版本不同，结果按当前索引比对。':'';render()
- }catch(err){if(seq===loadNumber)el('alert').textContent=err.message+(save?'　当前显示上一次成功读取的进度。':'')}};
+ }catch(err){if(seq===loadNumber)el('alert').textContent=err.message+(save?'　当前显示上一次成功读取的进度。':'')}};
+
 </script></html>
 
